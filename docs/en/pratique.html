@@ -17,14 +17,37 @@
 <a href="pratique.html" aria-current="page">Informal practices</a>
 </nav>
 </aside>
-<main id="contenu"><header class="rubrique-intro"><h1>Informal practices</h1><p>Creative work and civic engagement outside institutional settings, independently or collectively.</p></header><div class="ouvroir-index rubrique-index"><a href="films.html#charivari"><strong>Le Charivari du cri</strong></a><a href="films.html#covid"><strong>Films from the COVID period</strong></a><a href="films.html#la-nuit"><strong>La Nuit</strong></a><a href="films.html#howl-14b"><strong>howl of 14B</strong></a><a href="films.html#bruxelles-esclavage"><strong>Bruxelles contre l’esclavage</strong></a><a href="films.html#aswespeak"><strong>As We Speak</strong></a></div><section class="page rubrique-section" id="slavoy">
-<h2>Slavoy XYZETC</h2><p class="date">2013 – … · Collective happenings</p>
+<main id="contenu"><header class="rubrique-intro"><h1>Informal practices</h1><p>Creative work and civic engagement outside institutional settings, independently or collectively.</p></header>
+<div class="chronology">
+<details class="chronology-entry chronology-year" id="annee-2005"><summary>2005</summary><div class="chronology-body"><details class="chronology-entry "><summary>Collective engagement</summary><div class="chronology-body"><h3>Les Piments rouges</h3><p class="date">2005–2015 · Collective engagement</p><p>A libertarian communist group working towards a radically joyful front.</p></div></details></div></details>
+<details class="chronology-entry chronology-year" id="annee-2012"><summary>2012</summary><div class="chronology-body"><details class="chronology-entry "><summary>Film and audiovisual work</summary><div class="chronology-body"><ul><li><a href="films.html#howl-14b">howl of 14B</a></li></ul></div></details></div></details>
+<details class="chronology-entry chronology-year" id="annee-2013"><summary>2013</summary><div class="chronology-body"><details class="chronology-entry "><summary>Slavoy XYZETC</summary><div class="chronology-body"><div id="slavoy">
+<p class="date">2013 – … · Collective happenings</p>
 <p>An artistic practice that takes the form of happenings. Documentation and credits will be added as each project is recorded.</p>
 <p><a href="https://www.facebook.com/xyzetc.slavoy">Slavoy XYZETC page</a></p>
-</section><section class="page rubrique-section" id="organisation">
-<h2>Collective engagement</h2>
-<div class="worklist">
+</div></div></details></div></details>
+<details class="chronology-entry chronology-year" id="annee-2015"><summary>2015</summary><div class="chronology-body"><details class="chronology-entry "><summary>Collective engagement</summary><div class="chronology-body"><div id="organisation">
 <h3>Actrices et Acteurs des Temps Présents</h3><p class="date">2015 – present · Collective engagement</p>
-<p>A collective that brings together undocumented people, artists, workers and researchers, among others.</p><p><a href="https://aadtp.be/">Temps Présents website</a></p><p><a href="films.html#pays-dans-le-pays"><i>Pays dans le pays</i>: watch the three-part video détournement</a></p>
-<h3>Les Piments rouges</h3><p class="date">2005–2015 · Collective engagement</p><p>A libertarian communist group working towards a radically joyful front.</p>
-</div></section></main></body></html>
+<p>A collective that brings together undocumented people, artists, workers and researchers, among others.</p><p><a href="https://aadtp.be/">Temps Présents website</a></p>
+</div></div></details></div></details>
+<details class="chronology-entry chronology-year" id="annee-2017"><summary>2017</summary><div class="chronology-body"><details class="chronology-entry "><summary>Film and audiovisual work</summary><div class="chronology-body"><ul><li><time datetime="2017-11-25">November 25, 2017</time> · <a href="films.html#bruxelles-esclavage">Bruxelles contre l’esclavage</a></li></ul></div></details></div></details>
+<details class="chronology-entry chronology-year" id="annee-2018"><summary>2018</summary><div class="chronology-body"><details class="chronology-entry "><summary>Film and audiovisual work</summary><div class="chronology-body"><ul><li><a href="films.html#pays-dans-le-pays"><i>Pays dans le pays</i>: watch the three-part video détournement</a></li></ul></div></details></div></details>
+<details class="chronology-entry chronology-year" id="annee-2020"><summary>2020</summary><div class="chronology-body"><details class="chronology-entry "><summary>Film and audiovisual work</summary><div class="chronology-body"><ul><li><a href="films.html#covid">Films from the COVID period</a></li></ul></div></details></div></details>
+<details class="chronology-entry chronology-year" id="annee-2026"><summary>2026</summary><div class="chronology-body"><details class="chronology-entry "><summary>Film and audiovisual work</summary><div class="chronology-body"><ul><li><a href="films.html#la-nuit">La Nuit</a></li><li><a href="films.html#aswespeak">As We Speak</a></li><li><a href="films.html#charivari">Le Charivari du cri</a></li></ul></div></details></div></details>
+
+</div>
+</main><script>
+function revealFragment() {
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const target = document.getElementById(id);
+  if (!target || target.id === 'contenu') return;
+  for (let node = target; node; node = node.parentElement) {
+    if (node.tagName === 'DETAILS') node.open = true;
+  }
+  target.scrollIntoView();
+}
+window.addEventListener('hashchange', revealFragment);
+revealFragment();
+</script>
+</body></html>
