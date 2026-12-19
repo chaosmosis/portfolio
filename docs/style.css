@@ -111,3 +111,6 @@ nav a[aria-current=page]{color:var(--ink);text-decoration:underline;text-underli
 .chronology-body { padding-inline-start: clamp(.55rem, 3vw, 1.5rem); padding-block-end: .65rem; }
 .chronology-body ul { padding-inline-start: 1.2rem; }
 .chronology-body li + li { margin-block-start: .45rem; }
+
+
+.notice-card{margin:.45rem 0}.notice-card>summary{line-height:1.55}.notice-body{padding:.35rem .8rem 1rem}.notice-resume{max-width:70ch;line-height:1.52;margin-bottom:.8rem}.notice-body figure{margin:.8rem 0;max-width:37rem}.notice-body figure img{display:block;width:auto;max-width:100%;max-height:28rem;object-fit:contain;object-position:left}.notice-body figcaption{font-size:.82rem;margin-top:.4rem}.notice-source{font-size:.85rem}.chronology-body ul:has(.notice-card){padding-left:0;list-style:none}

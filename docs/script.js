@@ -16,3 +16,6 @@ if(dialog&&typeof dialog.showModal==='function'){
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
  dialog.addEventListener('close',()=>{document.querySelector('#scan-full').removeAttribute('src');returnFocus?.focus()});
 }
+
+;function openLocalNotice(){let id=location.hash.slice(1);if(!/^notice-\d{2}$/.test(id))return;let el=document.getElementById(id);if(!el)return;for(let p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}el.scrollIntoView({block:'start'});}
+addEventListener('DOMContentLoaded',openLocalNotice);addEventListener('hashchange',openLocalNotice);
