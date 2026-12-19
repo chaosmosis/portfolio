@@ -98,3 +98,5 @@ nav a[aria-current=page]{color:var(--ink);text-decoration:underline;text-underli
 .menu .language-switch{display:flex;flex-direction:row;justify-content:flex-end;align-items:center;gap:.7rem;margin-top:-1.9em;font-size:.75rem}.language-switch a{min-width:1.75rem;text-align:center;padding:.3rem .15rem}.language-switch a[aria-current=true]{text-decoration:underline;font-weight:700;color:var(--ink)}@media(max-width:790px){.menu .language-switch{margin-top:-.95rem}}
 
 .mix-home{place-items:center;min-height:100svh}.mix-cover{padding:0;max-width:49rem}.mix-cover figure{margin:0}.mix-cover figure img{display:block;width:100%;height:auto;max-height:70svh;object-fit:contain;object-position:center}.mix-cover figcaption{text-align:center}.mix-intro{max-width:38rem;margin:2.25rem auto 0}.mix-intro h1.date{margin-bottom:.55rem}.mix-intro p{margin-top:0}@media(max-width:790px){.mix-home{min-height:0}.mix-cover figure img{max-height:62svh}}
+
+.bitcoin-illustrations{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:0}.bitcoin-illustrations figcaption{text-align:left}@media(max-width:540px){.bitcoin-illustrations{grid-template-columns:repeat(2,minmax(0,1fr))}}
