@@ -3,6 +3,7 @@ const root=document.querySelector('.chronology,.film-timeline,.research-chronolo
 if(!root)return;
 const rows=[...root.querySelectorAll(':scope > .chronology-year,:scope > .timeline-row > details,:scope > article')].map(el=>({el,year:Number(el.querySelector('summary,time').textContent.trim())})).filter(r=>r.year).sort((a,b)=>a.year-b.year);
 const plans={
+ 11:[[9,71],[28,32],[12,17],[34,85],[51,55],[42,12],[72,27],[87,12],[66,72],[90,53],[82,90]],
  15:[[9,71],[28,32],[12,17],[34,85],[51,55],[42,12],[72,27],[87,12],[63,69],[87,50],[78,88],[54,91],[39,69],[17,90],[10,46]],
  12:[[9,71],[28,32],[12,17],[34,85],[51,55],[42,12],[72,27],[87,12],[66,72],[88,52],[79,89],[48,82]],
  10:[[9,71],[28,32],[12,17],[34,85],[51,55],[42,12],[72,27],[87,12],[66,72],[90,53]],
@@ -52,6 +53,7 @@ function redraw(selected){
  let d='M'+a+' '+c;
  if(rows[i-1].year>=2020){
  const curves={
+  11:['C548 417 666 400 638 326 S582 265 684 243.8','C755 237 731 436 623.2 414'],
   15:['C547 369 537 174 590 250 S626 246 661.2 230',
       'C743 211 709 397 662 343 S570 363 592.8 404.8',
       'C553 449 479 339 410.4 418.6',
