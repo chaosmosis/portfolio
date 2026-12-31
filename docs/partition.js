@@ -28,16 +28,24 @@ rows.forEach(({el,year},i)=>{
  b.setAttribute('aria-controls',el.id);
  const sync=()=>b.setAttribute('aria-expanded',String(el.matches('details')?el.open:!el.hidden));
  if(el.matches('article'))el.hidden=true;
- else el.addEventListener('toggle',sync);
+ else el.addEventListener('toggle',()=>{sync();if(el.open)redraw(year)});
  el.classList.add('scored');sync();
  b.onclick=()=>{
  const open=b.getAttribute('aria-expanded')!=='true';
  rows.forEach(r=>{if(r.el.matches('article'))r.el.hidden=true;else r.el.open=false});
  if(el.matches('article'))el.hidden=!open;else el.open=open;
  map.querySelectorAll('button').forEach(t=>t.setAttribute('aria-expanded','false'));sync();
- if(open){el.scrollIntoView({block:'nearest',behavior:'instant'});const target=el.querySelector('summary,h2');target.tabIndex=0;target.focus({preventScroll:true})}
+ if(open){redraw(year);el.scrollIntoView({block:'nearest',behavior:'instant'});const target=el.querySelector('summary,h2');target.tabIndex=0;target.focus({preventScroll:true})}
  };
  map.append(b);
+});
+let last;
+function redraw(selected){
+ if(last===selected)return;
+ last=selected;
+ seed=selected?selected*1777:429;
+ svg.replaceChildren();
+ pts.forEach(([x,y],i)=>{
  if(!i)return;
  const [a,c]=pts[i-1],dx=x-a,dy=y-c;
  let d='M'+a+' '+c;
@@ -49,7 +57,14 @@ rows.forEach(({el,year},i)=>{
       'C763 243 704 376 651 327 S547 323 600.4 409.4',
       'C547 457 535 339 473 391 S417 349 364.8 377.2']
  };
- d+=curves[rows.length][i-1-rows.findIndex(r=>r.year>=2020)];
+ let raw=curves[rows.length][i-1-rows.findIndex(r=>r.year>=2020)];
+ // Perturb only control points, never move the years.
+ if(selected)raw=raw.replace(/[CS][^CS]+/g,part=>{
+   const coords=part.slice(1).trim().split(/\s+/).map(Number);
+   return part[0]+coords.map((v,k)=>k>=coords.length-2?v:
+     Math.max(12,Math.min(k%2?448:748,v+(rand()-.5)*104))).join(' ');
+ });
+ d+=raw;
  draw(d,true);
  }else{
  const phases=Array.from({length:6},()=>rand()*6.28);
@@ -60,7 +75,9 @@ rows.forEach(({el,year},i)=>{
  }
  draw(d,false);
  }
-});
+ });
+}
+redraw(rows.find(r=>r.el.open)?.year||0);
 root.before(map);document.querySelector('.timeline-index')?.remove();
 root.classList.add('with-score');
 })();
